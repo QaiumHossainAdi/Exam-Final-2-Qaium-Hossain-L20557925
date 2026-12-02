@@ -1,0 +1,16 @@
+Extend the classic store-inventory EOQ problem with a shelf-space limit (the class
+example) into a harder, more realistic model:
+
+  1. Six products share ONE shelf (320 ft) AND ONE inventory budget ($2,500 average
+     capital tied up in stock) -> two coupled resource constraints.
+  2. Daily demand is random (normal), lead times are 3-7 days, lost sales cost money,
+     so each item needs a reorder point with safety stock, and safety stock also
+     uses shelf space and money.
+  3. Choose Q_i and the safety factor z_i jointly. Solve with a two-multiplier
+     Lagrangian relaxation and verify with a general NLP solver (SLSQP).
+  4. Compare against (A) unconstrained (Q,r) and (B) the class method:
+     deterministic EOQ with the shelf limit only.
+  5. Validate every plan with a 300-run x 365-day Monte Carlo simulation and report
+     cost, fill rate and how often the shelf actually overflows.
+  6. If the shelf overflows too often, refine the plan so P(overflow) <= 5%.
+Write clean Python (numpy/scipy) and print a summary table.

@@ -1,0 +1,15 @@
+<html><head><style>body{margin:0;background:#f3f3f3;font-family:'DejaVu Sans Mono',monospace}
+.win{margin:14px;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px #0003;background:#1e1e1e;width:900px}
+.bar{background:#323232;color:#ccc;font:12px 'DejaVu Sans',sans-serif;padding:7px 12px}
+.bar b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+pre{margin:0;padding:12px 16px;color:#e6e6e6;font-size:12px;line-height:1.35;white-space:pre-wrap}
+.p{color:#7ec699}.k{color:#f2a600}.u{color:#9cdcfe}</style></head><body><div class=win>
+<div class=bar><b style=background:#ff5f56></b><b style=background:#ffbd2e></b><b style=background:#27c93f></b> model.py — Lagrangian solver (AI-generated, reviewed)</div>
+<pre>def solve_given(lam, mu, iters=60):
+    &quot;&quot;&quot;Closed-form stationarity conditions of the Lagrangian, iterated (Hadley-Whitin).&quot;&quot;&quot;
+    Q = np.sqrt(2*K*D/h); z = np.ones(n)
+    for _ in range(iters):
+        Q = np.sqrt(2*D*(K + p*sL*G(z)) / (h + 2*lam*f + mu*c))
+        tail = np.clip(Q*(h + lam*f + mu*c)/(p*D), 1e-6, 0.5)    # P(stockout per cycle)
+        z = norm.ppf(1 - tail)
+    return Q, z</pre></div></body></html>

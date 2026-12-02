@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Project walkthrough</title><style>
+body{margin:0;width:1280px;height:720px;overflow:hidden;background:#f7f7f5;font-family:'DejaVu Sans',sans-serif;color:#191919}
+.s{position:absolute;inset:0;padding:40px 60px;box-sizing:border-box;opacity:0;transition:opacity .6s}
+.s.on{opacity:1}
+h1{font-size:40px;margin:0 0 12px}h2{font-size:30px;margin:0 0 16px;color:#1a4f8b}
+p,li{font-size:22px;line-height:1.45}
+img{max-width:100%;max-height:500px;display:block;margin:0 auto;border-radius:6px;box-shadow:0 2px 12px #0002}
+.cap{position:absolute;left:0;right:0;bottom:0;background:#191919e0;color:#fff;font-size:20px;padding:12px 60px;line-height:1.35}
+.tag{display:inline-block;background:#257de0;color:#fff;border-radius:4px;padding:2px 10px;font-size:18px}
+table{border-collapse:collapse;font-size:20px;margin-top:10px}td,th{padding:6px 14px;border-bottom:1px solid #ccc;text-align:right}td:first-child,th:first-child{text-align:left}
+.hl{background:#fff3cd}
+</style></head><body>
+<div class="s" data-t="9"><h1>Multi-Item Store Inventory with Shelf-Space <em>and</em> Budget Limits under Random Demand</h1>
+<p><span class=tag>Final Exam 2 — AI-assisted project</span></p><p>Qaium Hossain (L20557925)</p>
+<p>Class topic: EOQ inventory model with a shelf-space limit (store inventory problem).<br>AI tool: Claude (Anthropic) via Claude Code; Python + NumPy/SciPy.</p>
+<div class=cap>This recording walks through how I used an AI tool to extend the class store-inventory EOQ problem well beyond the shelf-space example.</div></div>
+<div class="s" data-t="11"><h2>What goes beyond the class example</h2><ul>
+<li>Class/video: one shelf-space limit, deterministic demand, Q only.</li>
+<li><b>Extension 1:</b> a second coupled constraint — average inventory budget ($2,500).</li>
+<li><b>Extension 2:</b> random daily demand + lead time → reorder point & safety stock, which also uses shelf and money.</li>
+<li><b>Extension 3:</b> joint choice of Q<sub>i</sub> and safety factor z<sub>i</sub> via a two-multiplier Lagrangian, checked by SLSQP.</li>
+<li><b>Extension 4:</b> 300×365-day Monte Carlo simulation and a chance-constrained fix (P(overflow) ≤ 5%).</li></ul>
+<div class=cap>Six products share one 320-foot shelf and one budget. The video method handles only the shelf with deterministic demand.</div></div>
+<div class="s" data-t="10"><h2>Step 1 — Prompt given to the AI tool</h2><img src="shot_prompt.png">
+<div class=cap>I gave the AI a structured prompt listing the constraints, solution method, comparison cases and validation I wanted.</div></div>
+<div class="s" data-t="10"><h2>Step 2 — AI-generated solver (reviewed)</h2><img src="shot_code.png">
+<div class=cap>The core is closed-form stationarity conditions: Q depends on both shadow prices; z comes from the stockout-probability condition.</div></div>
+<div class="s" data-t="13"><h2>Step 3 — Running the model</h2><img src="shot_terminal.png" style="max-height:540px">
+<div class=cap>The Lagrangian and SLSQP agree to the dollar ($9,056/yr), so the optimization is correct. Both shadow prices are positive: both constraints bind.</div></div>
+<div class="s" data-t="13"><h2>Step 4 — Results</h2><img src="fig_results.png">
+<div class=cap>Simulation shows the deterministic shelf constraint is not enough: plan C overflows the shelf in 52% of simulated years; plan D fixes that.</div></div>
+<div class="s" data-t="13"><h2>Summary of simulated performance</h2><table>
+<tr><th>Plan</th><th>Sim. cost $/yr</th><th>Fill rate</th><th>Avg inv $</th><th>P(shelf overflow)</th></tr>
+<tr><td>A Unconstrained</td><td>4,227</td><td>100.0%</td><td>8,823</td><td>100%</td></tr>
+<tr><td>B Video method</td><td>8,555</td><td>98.7%</td><td>2,634 ✗</td><td>31.0%</td></tr>
+<tr><td>C Shelf + budget + SS</td><td>8,660</td><td>99.7%</td><td>2,500</td><td>51.7%</td></tr>
+<tr class=hl><td>D Chance-constrained</td><td>8,974</td><td>99.8%</td><td>2,500</td><td>5.3%</td></tr></table>
+<p>Shadow prices: shelf ≈ $9.93 per ft per year; budget ≈ $2.29 per $ of capital.</p>
+<div class=cap>Plan D costs about 5% more than B but meets the budget, raises the fill rate and almost never overflows the shelf.</div></div>
+<div class="s" data-t="12"><h2>Quality of the AI result & conclusion</h2><ul>
+<li>Correct math and runnable code quickly; matched an independent solver exactly.</li>
+<li>Needed human fixes: multiplier bracket too narrow (infeasible first run), slow nested loops, chart overlap.</li>
+<li>AI did not flag that a deterministic space constraint fails under random demand — the simulation revealed it.</li>
+<li>References: Page & Paul (1976) JORS 27(4); Rosenblatt (1981) IJPR 19(4).</li></ul>
+<div class=cap>Conclusion: the AI is a fast, accurate modeling assistant, but verification and simulation by the analyst are still essential.</div></div>
+<script>
+const S=[...document.querySelectorAll('.s')];let i=0;
+function show(){S.forEach((s,k)=>s.classList.toggle('on',k===i));if(i<S.length-1)setTimeout(()=>{i++;show()},S[i].dataset.t*1000);else setTimeout(()=>document.title='done',S[i].dataset.t*1000);}
+show();
+</script></body></html>

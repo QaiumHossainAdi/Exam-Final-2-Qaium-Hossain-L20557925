@@ -1,0 +1,27 @@
+==============================================================================
+ MULTI-ITEM STORE INVENTORY: SHELF SPACE + BUDGET + RANDOM DEMAND
+==============================================================================
+Shelf space F = 320 ft   Budget B = $2,500   Items = 6
+
+Scenario                              Cost $/yr  Shelf ft  Avg $ inv  Feasible?
+A  Unconstrained (Q,r)                    4,266    1255.1      8,823  NO
+B  Video method: EOQ + shelf only         9,990     320.0      2,634  NO
+C  Extension: shelf + budget + SS         9,056     320.0      2,500  YES
+
+Lagrange multipliers: lambda(shelf) = 9.9294 $/ft/yr, mu(budget) = 2.2927 $/$
+SLSQP cross-check cost = 9,055.6  vs Lagrangian = 9,055.6  (gap +0.000%)
+
+Item               EOQ    Q_A    Q_B    Q_C   z_C    r_C  SS_C
+Rice 5kg           312    315    105     86  1.07     57     7
+Cooking oil        310    312    131     90  0.89     36     4
+Detergent          171    173     75     51  0.96     40     5
+Paper towels       382    385     77     84  1.01     44     8
+Canned beans       698    703    247    194  0.88    101    11
+Bottled water      854    862    191    199  0.90    116    16
+
+Monte Carlo validation (300 runs x 365 days):
+  A  Unconstrained (Q,r)               cost $   4,227  fill rate 100.0%  max shelf 1127.1 ft  P(shelf>320ft) = 100.0%
+  B  Video method: EOQ + shelf only    cost $   8,555  fill rate  98.7%  max shelf  316.5 ft  P(shelf>320ft) = 31.0%
+  C  Extension: shelf + budget + SS    cost $   8,660  fill rate  99.7%  max shelf  323.7 ft  P(shelf>320ft) = 51.7%
+  D  Chance-constrained (F_eff=301 ft) cost $   8,974  fill rate  99.8%  max shelf  311.2 ft  P(shelf>320ft) =  5.3%
+     model cost D = $9,340/yr, avg $ inv = $2,500; Q_D = [ 86.  96.  55.  72. 197. 175.]

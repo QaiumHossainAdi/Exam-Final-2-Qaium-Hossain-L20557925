@@ -1,0 +1,24 @@
+<html><head><style>body{margin:0;background:#f3f3f3;font-family:'DejaVu Sans Mono',monospace}
+.win{margin:14px;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px #0003;background:#1e1e1e;width:900px}
+.bar{background:#323232;color:#ccc;font:12px 'DejaVu Sans',sans-serif;padding:7px 12px}
+.bar b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+pre{margin:0;padding:12px 16px;color:#e6e6e6;font-size:12px;line-height:1.35;white-space:pre-wrap}
+.p{color:#7ec699}.k{color:#f2a600}.u{color:#9cdcfe}</style></head><body><div class=win>
+<div class=bar><b style=background:#ff5f56></b><b style=background:#ffbd2e></b><b style=background:#27c93f></b> Claude Code — prompt given to the AI tool</div>
+<pre><span class=u>&gt; </span>Extend the classic store-inventory EOQ problem with a shelf-space limit (the class
+example) into a harder, more realistic model:
+
+  1. Six products share ONE shelf (320 ft) AND ONE inventory budget ($2,500 average
+     capital tied up in stock) -&gt; two coupled resource constraints.
+  2. Daily demand is random (normal), lead times are 3-7 days, lost sales cost money,
+     so each item needs a reorder point with safety stock, and safety stock also
+     uses shelf space and money.
+  3. Choose Q_i and the safety factor z_i jointly. Solve with a two-multiplier
+     Lagrangian relaxation and verify with a general NLP solver (SLSQP).
+  4. Compare against (A) unconstrained (Q,r) and (B) the class method:
+     deterministic EOQ with the shelf limit only.
+  5. Validate every plan with a 300-run x 365-day Monte Carlo simulation and report
+     cost, fill rate and how often the shelf actually overflows.
+  6. If the shelf overflows too often, refine the plan so P(overflow) &lt;= 5%.
+Write clean Python (numpy/scipy) and print a summary table.
+</pre></div></body></html>
