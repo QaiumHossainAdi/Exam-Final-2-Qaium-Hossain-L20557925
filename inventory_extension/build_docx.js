@@ -32,15 +32,17 @@ const body = [
   P(["Model (per item, continuous-review (Q, r) policy): minimize Σ [K", new TextRun({ text: "i", subScript: true }), "D", new TextRun({ text: "i", subScript: true }), "/Q", new TextRun({ text: "i", subScript: true }), " + h", new TextRun({ text: "i", subScript: true }), "(Q", new TextRun({ text: "i", subScript: true }), "/2 + z", new TextRun({ text: "i", subScript: true }), "σ", new TextRun({ text: "Li", subScript: true }), ") + p", new TextRun({ text: "i", subScript: true }), "(D", new TextRun({ text: "i", subScript: true }), "/Q", new TextRun({ text: "i", subScript: true }), ")σ", new TextRun({ text: "Li", subScript: true }), "G(z", new TextRun({ text: "i", subScript: true }), ")] subject to shelf Σ f", new TextRun({ text: "i", subScript: true }), "(Q", new TextRun({ text: "i", subScript: true }), " + z", new TextRun({ text: "i", subScript: true }), "σ", new TextRun({ text: "Li", subScript: true }), ") ≤ 320 ft and budget Σ c", new TextRun({ text: "i", subScript: true }), "(Q", new TextRun({ text: "i", subScript: true }), "/2 + z", new TextRun({ text: "i", subScript: true }), "σ", new TextRun({ text: "Li", subScript: true }), ") ≤ $2,500, where G(z) is the standard normal loss function. The stationarity conditions give Q", new TextRun({ text: "i", subScript: true }), " = √[2D", new TextRun({ text: "i", subScript: true }), "(K", new TextRun({ text: "i", subScript: true }), " + p", new TextRun({ text: "i", subScript: true }), "σ", new TextRun({ text: "Li", subScript: true }), "G(z", new TextRun({ text: "i", subScript: true }), ")) / (h", new TextRun({ text: "i", subScript: true }), " + 2λf", new TextRun({ text: "i", subScript: true }), " + μc", new TextRun({ text: "i", subScript: true }), ")] and P(stockout) = Q", new TextRun({ text: "i", subScript: true }), "(h", new TextRun({ text: "i", subScript: true }), " + λf", new TextRun({ text: "i", subScript: true }), " + μc", new TextRun({ text: "i", subScript: true }), ")/(p", new TextRun({ text: "i", subScript: true }), "D", new TextRun({ text: "i", subScript: true }), "); λ and μ are found by nested bisection."]),
 
   H("2. How the AI tool was used"),
-  P(["I gave Claude a structured prompt (Appendix, Fig. A1) describing the data, both constraints, the solution method, the comparison cases and the validation. It produced the full Python model, the solver, the simulator and the charts; I reviewed the code, corrected problems, and re-ran it. Figure 1 is the actual console output."]),
+  P(["I gave Claude a structured prompt (Figure 1) describing the data, both constraints, the solution method, the comparison cases and the validation. It produced the full Python model, the solver, the simulator and the charts; I reviewed the code, corrected problems, and re-ran it. Figure 2 is the actual console output."]),
+  img("shot_prompt.png", 420, 145),
+  cap("Figure 1. Prompt given to the AI tool (Claude via Claude Code)."),
   img("shot_terminal.png", 560, 291),
-  cap("Figure 1. Screenshot of the model run: scenario comparison, shadow prices, SLSQP cross-check, policy per item and simulation results."),
+  cap("Figure 2. Screenshot of the model run: scenario comparison, shadow prices, SLSQP cross-check, policy per item and simulation results."),
 
   H("3. Results"),
   table,
   new Paragraph({ spacing: { after: 60 }, children: [] }),
   img("fig_results.png", 640, 231),
-  cap("Figure 2. Left: order quantities by plan. Right: distribution of each year's peak shelf occupancy over 300 simulated years."),
+  cap("Figure 3. Left: order quantities by plan. Right: distribution of each year's peak shelf occupancy over 300 simulated years."),
   bullet([B("The optimization is correct. "), "The Lagrangian and SLSQP give the same cost to the cent ($9,055.6/yr). Both shadow prices are positive: one more foot of shelf is worth ≈ $9.93/yr and one more budget dollar ≈ $2.29/yr, which tells the manager which resource to buy first."]),
   bullet([B("The class method is not enough. "), "Plan B fits the shelf but breaks the budget ($2,634 > $2,500) and, with no safety stock, has the lowest fill rate (98.7%). Ignoring both limits (A) is cheapest but needs 1,255 ft of shelf — almost four times what exists."]),
   bullet([B("The simulation found a flaw the AI did not flag. "), "Plan C satisfies the shelf constraint ", I("on average"), ", but because demand during lead time is random, stock on hand when an order arrives is sometimes above the planned safety stock, and the shelf overflowed in 51.7% of simulated years. Derating the shelf to 301 ft in the optimizer (plan D) cut overflow to 5.3% at about 3.6% more simulated cost than C, while keeping the budget and a 99.8% fill rate."]),
@@ -52,14 +54,6 @@ const body = [
   P(["Page, E., & Paul, R. J. (1976). Multi-product inventory situations with one restriction. ", I("Journal of the Operational Research Society, 27"), "(4), 815–834. https://doi.org/10.1057/jors.1976.172"], { spacing: { after: 40 }, indent: { left: 360, hanging: 360 } }),
   P(["Rosenblatt, M. J. (1981). Multi-item inventory system with budgetary constraint: A comparison between the Lagrangian and the fixed cycle approach. ", I("International Journal of Production Research, 19"), "(4), 331–339."], { indent: { left: 360, hanging: 360 } }),
 
-  new Paragraph({ children: [new PageBreak()] }),
-  new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun("Appendix — additional screenshots (supporting material, outside the 2-page write-up)")] }),
-  img("shot_prompt.png", 560, 194),
-  cap("Figure A1. Prompt given to the AI tool (Claude via Claude Code)."),
-  img("shot_code.png", 560, 113),
-  cap("Figure A2. Core of the AI-generated Lagrangian solver, after review."),
-  img("frame.png", 480, 270),
-  cap("Figure A3. Frame from the project recording (Project_Recording_Inventory_Extension.mp4, 1 min 31 s)."),
 ];
 
 const doc = new Document({

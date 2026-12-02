@@ -32,7 +32,7 @@ skills/verified-literature-review/SKILL.md # the writing skill, as a standalone 
 
 ## AI inventory project (shelf space + budget + random demand)
 
-- **Report (2 pages + screenshot appendix):** [`Qaium_Hossain_Final2_AI_Inventory_Project.docx`](./Qaium_Hossain_Final2_AI_Inventory_Project.docx)
+- **Report (2 pages, screenshots included):** [`Qaium_Hossain_Final2_AI_Inventory_Project.docx`](./Qaium_Hossain_Final2_AI_Inventory_Project.docx)
 - **Recording (1 min 31 s):** [`Project_Recording_Inventory_Extension.mp4`](./Project_Recording_Inventory_Extension.mp4)
 - **Code & outputs:** [`inventory_extension/`](./inventory_extension) — `model.py` (Lagrangian + SLSQP + Monte Carlo),
   `charts.py`, `output.txt`, screenshots, `walkthrough.html` (source of the recording), `build_docx.js`.
